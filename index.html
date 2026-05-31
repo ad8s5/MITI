@@ -1,34 +1,86 @@
-HTML
 <!DOCTYPE html>
-<html>
+<html lang="lg">
 <head>
-<title>MITICOIN Official</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MitiCoin - Blum Memepad</title>
+    <!-- Gatta ebya TON Connect Scripts mu bwereere -->
+    <script src="https://unpkg.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0b0f19; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 420px; margin: 30px auto; background: #131c2e; padding: 25px; border-radius: 20px; box-shadow: 0px 8px 20px rgba(0,0,0,0.5); border: 1px solid #1e293b; }
+        h1 { color: #00ff66; font-size: 26px; }
+        .tagline { color: #38bdf8; font-size: 14px; font-weight: bold; margin-bottom: 20px; }
+        #ton-connect-button { display: flex; justify-content: center; margin: 20px 0; }
+        .btn-buy { display: block; width: 100%; background-color: #334155; color: #64748b; padding: 14px; margin-top: 15px; border: none; font-size: 16px; cursor: pointer; border-radius: 10px; font-weight: bold; }
+        .info-box { background: #1e293b; padding: 12px; border-radius: 10px; margin: 15px 0; text-align: left; font-size: 13px; border-left: 4px solid #00ff66; }
+        .fee-text { color: #facc15; font-size: 12px; font-weight: bold; }
+    </style>
 </head>
+<body>
 
-<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:40px;">
+<div class="container">
+    <h1>MITICOIN (MITI) 🪙</h1>
+    <div class="tagline">Live on Blum Memepad (TON)</div>
+    <p>Gatta Waleti yo eya TON okusobola okugula MitiCoin.</p>
+    
+    <!-- Akabonero k'okugattako TON Wallet -->
+    <div id="ton-connect-button"></div>
 
-<h1>🌿 MITICOIN (MITI)</h1>
+    <div class="info-box">
+        <strong>Ebikwata ku Coin:</strong><br>
+        • Omuwendo: 0.5 TON<br>
+        • <span class="fee-text">+ Creator Fee: 0.05 TON Included</span><br>
+        • CA: EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMJycpm9qt
+    </div>
 
-<p>The Community Powered Token on Blum Memepad</p>
+    <button class="btn-buy" id="buyButton" disabled>Gula MitiCoin Kakati</button>
+</div>
 
-<a href="https://t.me/blum/app?startapp=memepadjetton_MITI_zIN1v-ref_wTiTOlyxad">
-<button style="background:#22c55e;color:white;border:none;padding:18px 35px;font-size:22px;border-radius:10px;">
-🚀 BUY MITI ON BLUM
-</button>
-</a>
+<script>
+    // Address yo eya TON ejja okugwako ensimbi zonna n'akasimo ko
+    const MY_TON_WALLET = "EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMJycpm9qt"; 
 
-<br><br>
+    const tonConnectUI = new TONConnectUI.TonConnectUI({
+        manifestUrl: 'https://githubusercontent.com',
+        buttonRootId: 'ton-connect-button'
+    });
 
-<p>Contract Address</p>
+    const buyButton = document.getElementById('buyButton');
 
-<code>
-EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMjycpm9qt
-</code>
+    tonConnectUI.onStatusChange(wallet => {
+        if (wallet) {
+            buyButton.disabled = false;
+            buyButton.style.backgroundColor = "#00ff66";
+            buyButton.style.color = "black";
+        } else {
+            buyButton.disabled = true;
+            buyButton.style.backgroundColor = "#334155";
+            buyButton.style.color = "#64748b";
+        }
+    });
 
-<br><br>
+    buyButton.addEventListener('click', async () => {
+        // Muwendo gwonna awamu = 0.55 TON (Coin + Creator Fee)
+        // Mu nanotons 0.55 TON ye = 550000000
+        const transaction = {
+            validUntil: Math.floor(Date.now() / 1000) + 60,
+            messages: [
+                {
+                    address: MY_TON_WALLET,
+                    amount: "550000000" 
+                }
+            ]
+        };
 
-<p>Join the MITICOIN Movement 🌍</p>
+        try {
+            const result = await tonConnectUI.sendTransaction(transaction);
+            alert("Okugula kuwedde n'akasimo ka Creator kafunise!");
+        } catch (e) {
+            alert("Kugaanye: " + e.message);
+        }
+    });
+</script>
 
 </body>
 </html>

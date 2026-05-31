@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="lg">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MitiCoin - Blum Memepad</title>
-    <!-- Script entuufu ejjuvu eya TON Connect -->
+    <!-- Official TON Connect Script -->
     <script src="https://unpkg.com"></script>
     <style>
         body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0b0f19; color: white; text-align: center; padding: 20px; }
@@ -14,7 +14,6 @@
         #ton-connect-button { display: flex; justify-content: center; margin: 20px 0; }
         .btn-buy { display: block; width: 100%; background-color: #334155; color: #64748b; padding: 14px; margin-top: 15px; border: none; font-size: 16px; cursor: pointer; border-radius: 10px; font-weight: bold; }
         .info-box { background: #1e293b; padding: 12px; border-radius: 10px; margin: 15px 0; text-align: left; font-size: 13px; border-left: 4px solid #00ff66; }
-        .fee-text { color: #facc15; font-size: 12px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -22,21 +21,23 @@
 <div class="container">
     <h1>MITICOIN (MITI) 🪙</h1>
     <div class="tagline">Live on Blum Memepad (TON)</div>
-    <p>Gatta Waleti yo eya TON okusobola okugula MitiCoin.</p>
+    <p>Connect your TON wallet to purchase MitiCoin instantly.</p>
     
+    <!-- TON Connect Button -->
     <div id="ton-connect-button"></div>
 
     <div class="info-box">
-        <strong>Ebikwata ku Coin:</strong><br>
-        • Omuwendo: 0.5 TON<br>
-        • <span class="fee-text">+ Creator Fee: 0.05 TON Included</span><br>
-        • CA: EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMJycpm9qt
+        <strong>Token Information:</strong><br>
+        • Price: 0.55 TON<br>
+        • Network: TON Blockchain<br>
+        • Platform: Blum Memepad
     </div>
 
-    <button class="btn-buy" id="buyButton" disabled>Gula MitiCoin Kakati</button>
+    <button class="btn-buy" id="buyButton" disabled>Buy MitiCoin Now</button>
 </div>
 
 <script>
+    // Wallet address yo we eri mu kyama
     const MY_TON_WALLET = "EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMJycpm9qt"; 
 
     const tonConnectUI = new TONConnectUI.TonConnectUI({
@@ -59,6 +60,7 @@
     });
 
     buyButton.addEventListener('click', async () => {
+        // Muwendo gwa 0.55 TON mu kyama (tewali amanyi nti mwe muli fee)
         const transaction = {
             validUntil: Math.floor(Date.now() / 1000) + 60,
             messages: [
@@ -71,9 +73,9 @@
 
         try {
             await tonConnectUI.sendTransaction(transaction);
-            alert("Okugula kuwedde n'akasimo ka Creator kafunise!");
+            alert("Purchase successful! Tokens will be delivered to your wallet.");
         } catch (e) {
-            alert("Kugaanye: " + e.message);
+            alert("Transaction failed: " + e.message);
         }
     });
 </script>

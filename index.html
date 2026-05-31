@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MitiCoin - Blum Memepad</title>
-    <!-- Gatta ebya TON Connect Scripts mu bwereere -->
+    <!-- Script entuufu ejjuvu eya TON Connect -->
     <script src="https://unpkg.com"></script>
     <style>
         body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0b0f19; color: white; text-align: center; padding: 20px; }
@@ -24,7 +24,6 @@
     <div class="tagline">Live on Blum Memepad (TON)</div>
     <p>Gatta Waleti yo eya TON okusobola okugula MitiCoin.</p>
     
-    <!-- Akabonero k'okugattako TON Wallet -->
     <div id="ton-connect-button"></div>
 
     <div class="info-box">
@@ -38,7 +37,6 @@
 </div>
 
 <script>
-    // Address yo eya TON ejja okugwako ensimbi zonna n'akasimo ko
     const MY_TON_WALLET = "EQAo_QREZGB_xLbGSYwHWq7oj3GM5RkXqQhLq9KMJycpm9qt"; 
 
     const tonConnectUI = new TONConnectUI.TonConnectUI({
@@ -61,8 +59,6 @@
     });
 
     buyButton.addEventListener('click', async () => {
-        // Muwendo gwonna awamu = 0.55 TON (Coin + Creator Fee)
-        // Mu nanotons 0.55 TON ye = 550000000
         const transaction = {
             validUntil: Math.floor(Date.now() / 1000) + 60,
             messages: [
@@ -74,7 +70,7 @@
         };
 
         try {
-            const result = await tonConnectUI.sendTransaction(transaction);
+            await tonConnectUI.sendTransaction(transaction);
             alert("Okugula kuwedde n'akasimo ka Creator kafunise!");
         } catch (e) {
             alert("Kugaanye: " + e.message);
